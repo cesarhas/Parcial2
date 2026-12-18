@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Cursos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE LOGIN -->
+    <div id="vista-login" class="login-container">
+        <div class="card login-card">
+            <h2>Acceso al Sistema</h2>
+            <p class="subtitulo">Autenticación mediante Token JWT</p>
+            <input type="text" id="usuario" value="admin" placeholder="Usuario">
+            <input type="password" id="clave" value="123456" placeholder="Contraseña">
+            <button onclick="iniciarSesion()">Ingresar</button>
+        </div>
+    </div>
+
+    <!-- PANEL PRINCIPAL -->
+    <div id="vista-panel" class="container hidden">
+        <header class="topbar">
+            <h1>Gestión Académica</h1>
+            <button class="btn-secundario" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </header>
+
+        <!-- NAVEGACIÓN POR PESTAÑAS -->
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="cambiarTab('inscripciones', this)">Inscripciones</button>
+            <button class="tab-btn" onclick="cambiarTab('cursos', this)">Cursos</button>
+            <button class="tab-btn" onclick="cambiarTab('estudiantes', this)">Estudiantes</button>
+        </nav>
+
+        <!-- PESTAÑA 1: INSCRIPCIONES -->
+        <section id="tab-inscripciones" class="tab-content active">
+            <div class="card form-inline">
+                <select id="sel-curso"></select>
+                <select id="sel-estudiante"></select>
+                <button onclick="registrarInscripcion()">Inscribir Estudiante</button>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Curso</th><th>Estudiante</th><th>Email</th><th>Fecha</th><th>Acción</th></tr>
+                    </thead>
+                    <tbody id="lista-inscripciones"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 2: CURSOS -->
+        <section id="tab-cursos" class="tab-content hidden">
+            <div class="card form-grid">
+                <input type="text" id="c-nombre" placeholder="Nombre del curso">
+                <input type="text" id="c-desc" placeholder="Descripción breve">
+                <input type="date" id="c-inicio" title="Fecha de inicio">
+                <input type="date" id="c-fin" title="Fecha de fin">
+                <button onclick="registrarCurso()">+ Crear Curso</button>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Inicio</th><th>Fin</th><th>Acción</th></tr>
+                    </thead>
+                    <tbody id="lista-cursos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 3: ESTUDIANTES -->
+        <section id="tab-estudiantes" class="tab-content hidden">
+            <div class="card form-grid">
+                <input type="text" id="e-nombre" placeholder="Nombre">
+                <input type="text" id="e-apellido" placeholder="Apellido">
+                <input type="email" id="e-email" placeholder="Correo electrónico">
+                <input type="date" id="e-nac" title="Fecha de nacimiento">
+                <button onclick="registrarEstudiante()">+ Registrar Estudiante</button>
+            </div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Nombre Completo</th><th>Email</th><th>Nacimiento</th><th>Acción</th></tr>
+                    </thead>
+                    <tbody id="lista-estudiantes"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
